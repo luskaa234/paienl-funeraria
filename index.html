@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a6747" />
+  <title>Monte Sinai | Atendimento Digital</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn menu-toggle" id="mobileMenuToggle" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+    <div class="brand">
+      <div class="brand-mark">✝</div>
+      <div>
+        <strong>Monte Sinai</strong>
+        <span>Serviços Funerários</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="saveDraft">Salvar rascunho</button>
+      <button class="btn primary" id="printForm">Gerar PDF / Imprimir</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Etapas do atendimento">
+      <div class="sidebar-head">
+        <div class="progress-label">Progresso do atendimento</div>
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Recuar menu" aria-expanded="true">&#8249;</button>
+      </div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <nav>
+        <button class="step active" data-step="1"><b>1</b> Atendimento</button>
+        <button class="step" data-step="2"><b>2</b> Contratante</button>
+        <button class="step" data-step="3"><b>3</b> Falecido</button>
+        <button class="step" data-step="4"><b>4</b> Serviços</button>
+        <button class="step" data-step="5"><b>5</b> Pagamento</button>
+        <button class="step" data-step="6"><b>6</b> Tanatopraxia</button>
+        <button class="step" data-step="7"><b>7</b> Assinaturas</button>
+      </nav>
+      <div class="company-card">
+        <strong>Monte Sinai</strong>
+        <small>CNPJ 02.015.735/0001-14</small>
+        <small>Chapadinha - MA</small>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Fechar menu"></button>
+
+    <section class="content">
+      <div class="mobile-progress">
+        <span id="mobileStep">Etapa 1 de 7</span>
+        <div class="progress"><span id="progressBarMobile"></span></div>
+      </div>
+
+      <form id="funeralForm">
+        <section class="panel form-step active" data-step="1">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Novo atendimento</p>
+              <h1>Dados do atendimento</h1>
+              <p>Informações iniciais do serviço funerário.</p>
+            </div>
+            <span class="status">Em preenchimento</span>
+          </div>
+          <div class="grid cols-3">
+            <label>Atendente<input name="atendente" required placeholder="Nome do atendente" /></label>
+            <label>Data<input name="data" type="date" required /></label>
+            <label>Hora<input name="hora" type="time" required /></label>
+          </div>
+          <label>Observações<textarea name="observacoes" rows="4" placeholder="Anotações importantes sobre o atendimento"></textarea></label>
+        </section>
+
+        <section class="panel form-step" data-step="2">
+          <div class="panel-head"><div><p class="eyebrow">Responsável</p><h1>Dados do contratante</h1><p>Informações da pessoa responsável pela contratação.</p></div></div>
+          <div class="grid cols-2">
+            <label>Nome completo<input name="contratante_nome" required /></label>
+            <label>Apelido<input name="contratante_apelido" /></label>
+            <label>CPF<input name="contratante_cpf" class="cpf" inputmode="numeric" placeholder="000.000.000-00" /></label>
+            <label>Data de nascimento<input name="contratante_nasc" type="date" /></label>
+            <label>Telefone<input name="contratante_fone" inputmode="tel" placeholder="(98) 99999-9999" /></label>
+            <label>Cidade<input name="contratante_cidade" value="Chapadinha" /></label>
+          </div>
+          <div class="grid cols-3">
+            <label class="span-2">Endereço<input name="contratante_endereco" /></label>
+            <label>Bairro<input name="contratante_bairro" /></label>
+          </div>
+        </section>
+
+        <section class="panel form-step" data-step="3">
+          <div class="panel-head"><div><p class="eyebrow">Registro</p><h1>Dados do falecido</h1><p>Informações necessárias para o atendimento e documentação.</p></div></div>
+          <div class="grid cols-2">
+            <label>Nome completo<input name="falecido_nome" required /></label>
+            <label>CPF<input name="falecido_cpf" class="cpf" /></label>
+            <label>Declaração de óbito<input name="declaracao_obito" /></label>
+            <label>Local do óbito<input name="local_obito" /></label>
+            <label class="span-2">Causa do óbito<input name="causa_obito" /></label>
+            <label>Resgatado por<input name="resgatado_por" /></label>
+            <label>Médico responsável<input name="medico" /></label>
+          </div>
+          <div class="grid cols-3">
+            <label class="span-2">Endereço do velório<input name="endereco_velorio" /></label>
+            <label>Bairro<input name="bairro_velorio" /></label>
+          </div>
+        </section>
+
+        <section class="panel form-step" data-step="4">
+          <div class="panel-head"><div><p class="eyebrow">Orçamento</p><h1>Produtos e serviços</h1><p>Selecione os itens. O total é calculado automaticamente.</p></div></div>
+          <div id="servicesList" class="services"></div>
+          <button type="button" class="btn ghost full" id="addCustom">+ Adicionar item personalizado</button>
+        </section>
+
+        <section class="panel form-step" data-step="5">
+          <div class="panel-head"><div><p class="eyebrow">Financeiro</p><h1>Pagamento</h1><p>Defina descontos, acréscimos e forma de pagamento.</p></div></div>
+          <div class="summary-card">
+            <div><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+            <div><span>Desconto</span><input id="discount" type="number" min="0" step="0.01" value="0" /></div>
+            <div><span>Acréscimo</span><input id="addition" type="number" min="0" step="0.01" value="0" /></div>
+            <div class="total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+          </div>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="tipo_pagamento" value="Plano" /><span><b>Plano</b><small>Pagamento vinculado a contrato</small></span></label>
+            <label class="choice"><input type="radio" name="tipo_pagamento" value="Particular" checked /><span><b>Particular</b><small>Pagamento direto pelo contratante</small></span></label>
+          </div>
+          <div class="grid cols-2">
+            <label>Número do contrato<input name="contrato" /></label>
+            <label>Forma de pagamento<select name="forma_pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão de débito</option><option>Cartão de crédito</option><option>Boleto</option><option>Plano funerário</option></select></label>
+            <label>Parcelas<input name="parcelas" type="number" min="1" value="1" /></label>
+            <label>Vencimento<input name="vencimento" type="date" /></label>
+          </div>
+        </section>
+
+        <section class="panel form-step" data-step="6">
+          <div class="panel-head"><div><p class="eyebrow">Autorização</p><h1>Tanatopraxia</h1><p>Dados para gerar a autorização de conservação do corpo.</p></div></div>
+          <label class="toggle-row"><input type="checkbox" name="autoriza_tanato" id="autorizaTanato" /><span></span><b>Autorizar procedimentos de somatoconservação / tanatopraxia</b></label>
+          <div class="grid cols-2">
+            <label>Documento do representante<input name="doc_representante" /></label>
+            <label>Número da declaração de óbito<input name="tanato_declaracao" /></label>
+            <label>Médico que firmou<input name="tanato_medico" /></label>
+            <label>Data do documento<input name="tanato_data" type="date" /></label>
+            <label class="span-2">Procedimentos adicionais<textarea name="procedimentos" rows="4" placeholder="Descreva procedimentos técnicos adicionais, quando necessários"></textarea></label>
+          </div>
+        </section>
+
+        <section class="panel form-step" data-step="7">
+          <div class="panel-head"><div><p class="eyebrow">Finalização</p><h1>Assinaturas</h1><p>Assine diretamente na tela usando o dedo ou mouse.</p></div></div>
+          <div class="signature-grid">
+            <div class="signature-box"><div class="signature-title"><b>Contratante</b><button type="button" data-clear="sigContratante">Limpar</button></div><canvas id="sigContratante"></canvas></div>
+            <div class="signature-box"><div class="signature-title"><b>Representante da funerária</b><button type="button" data-clear="sigRepresentante">Limpar</button></div><canvas id="sigRepresentante"></canvas></div>
+          </div>
+          <label class="confirm"><input type="checkbox" required /> Confirmo que os dados informados foram revisados e estão corretos.</label>
+          <div class="final-actions"><button type="button" class="btn ghost" id="newForm">Novo atendimento</button><button type="button" class="btn primary" id="finish">Finalizar e gerar documento</button></div>
+        </section>
+
+        <div class="navigation"><button type="button" class="btn ghost" id="prevBtn">Voltar</button><button type="button" class="btn primary" id="nextBtn">Continuar</button></div>
+      </form>
+    </section>
+  </main>
+
+  <section id="printDocument" class="print-document" aria-hidden="true">
+    <article class="print-page service-order">
+      <header class="print-letterhead">
+        <div class="print-logo" aria-label="Monte Sinai Serviços Funerários">
+          <svg viewBox="0 0 240 90" role="img" aria-hidden="true">
+            <path d="M30 45h62V24c0-17 12-24 28-24s28 7 28 24v21h62"/>
+            <path d="M102 44V25c0-10 7-15 18-15s18 5 18 15v19M111 42V25c0-5 3-8 9-8s9 3 9 8v17"/>
+            <path d="M120 22v12M114 28h12"/>
+          </svg>
+          <div><strong>MONTE SINAI</strong><span>Serviços Funerários</span></div>
+        </div>
+        <div class="print-company">
+          <b>JOSÉ IVAN ARAGÃO OLIVEIRA – ME</b>
+          <span>CNPJ 02.015.735/0001-14 • Insc. Est. 12.158.235-3</span>
+          <span>Av. Francisco das Chagas Pontes, 115 – Terras Duras</span>
+          <span>Chapadinha – MA • CEP 65.500-000</span>
+        </div>
+      </header>
+
+      <div class="print-title-row">
+        <div><small>ATENDENTE</small><b data-print="atendente"></b></div>
+        <div><small>DATA</small><b data-print="data"></b></div>
+        <div><small>HORA</small><b data-print="hora"></b></div>
+      </div>
+
+      <h1 class="document-title">ORDEM DE ATENDIMENTO FUNERÁRIO</h1>
+      <table class="print-services-table">
+        <thead><tr><th>QNT.</th><th>TIPO</th><th>DESCRIÇÃO DOS PRODUTOS E SERVIÇOS</th><th>VALOR</th></tr></thead>
+        <tbody id="printServicesBody"></tbody>
+      </table>
+
+      <div class="print-totals">
+        <div><small>SUBTOTAL</small><b id="printSubtotal">R$ 0,00</b></div>
+        <div><small>DESCONTO</small><b id="printDiscount">R$ 0,00</b></div>
+        <div><small>ACRÉSCIMO</small><b id="printAddition">R$ 0,00</b></div>
+        <div class="grand"><small>TOTAL</small><b id="printTotal">R$ 0,00</b></div>
+      </div>
+
+      <section class="print-section">
+        <h2>CONTRATAÇÃO E PAGAMENTO</h2>
+        <div class="print-fields three"><div><small>FORMA</small><b data-print="tipo_pagamento"></b></div><div><small>CONTRATO</small><b data-print="contrato"></b></div><div><small>PAGAMENTO</small><b data-print="forma_pagamento"></b></div></div>
+        <div class="print-fields two"><div><small>CONTRATANTE</small><b data-print="contratante_nome"></b></div><div><small>APELIDO</small><b data-print="contratante_apelido"></b></div></div>
+        <div class="print-fields three"><div><small>CPF</small><b data-print="contratante_cpf"></b></div><div><small>TELEFONE</small><b data-print="contratante_fone"></b></div><div><small>DATA DE NASC.</small><b data-print="contratante_nasc"></b></div></div>
+        <div class="print-fields three"><div class="wide"><small>ENDEREÇO</small><b data-print="contratante_endereco"></b></div><div><small>BAIRRO</small><b data-print="contratante_bairro"></b></div><div><small>CIDADE</small><b data-print="contratante_cidade"></b></div></div>
+      </section>
+
+      <section class="print-section">
+        <h2>DADOS DO FALECIDO E DO SERVIÇO</h2>
+        <div class="print-fields two"><div><small>FALECIDO(A)</small><b data-print="falecido_nome"></b></div><div><small>CPF</small><b data-print="falecido_cpf"></b></div></div>
+        <div class="print-fields two"><div><small>DECLARAÇÃO DE ÓBITO</small><b data-print="declaracao_obito"></b></div><div><small>LOCAL DO ÓBITO</small><b data-print="local_obito"></b></div></div>
+        <div class="print-fields two"><div><small>ENDEREÇO DO VELÓRIO</small><b data-print="endereco_velorio"></b></div><div><small>BAIRRO</small><b data-print="bairro_velorio"></b></div></div>
+        <div class="print-fields one"><div><small>CAUSA DO ÓBITO</small><b data-print="causa_obito"></b></div></div>
+        <div class="print-fields two"><div><small>RESGATADO POR</small><b data-print="resgatado_por"></b></div><div><small>MÉDICO RESPONSÁVEL</small><b data-print="medico"></b></div></div>
+        <div class="print-fields one"><div><small>OBSERVAÇÕES</small><b data-print="observacoes"></b></div></div>
+      </section>
+
+      <div class="print-signatures"><div><span></span><b>Contratante</b></div><div><span></span><b>Representante da funerária</b></div></div>
+      <footer class="print-footer">Documento emitido pelo sistema de atendimento digital Monte Sinai.</footer>
+    </article>
+
+    <article class="print-page tanato-page" id="printTanatoPage">
+      <header class="print-letterhead compact">
+        <div class="print-logo">
+          <svg viewBox="0 0 240 90" aria-hidden="true"><path d="M30 45h62V24c0-17 12-24 28-24s28 7 28 24v21h62"/><path d="M102 44V25c0-10 7-15 18-15s18 5 18 15v19M111 42V25c0-5 3-8 9-8s9 3 9 8v17"/><path d="M120 22v12M114 28h12"/></svg>
+          <div><strong>MONTE SINAI</strong><span>Serviços Funerários</span></div>
+        </div>
+        <div class="print-company"><b>JOSÉ IVAN ARAGÃO OLIVEIRA – ME</b><span>CNPJ 02.015.735/0001-14 • Chapadinha – MA</span></div>
+      </header>
+      <h1 class="document-title large">AUTORIZAÇÃO DE TANATOPRAXIA</h1>
+      <div class="legal-text">
+        <p>Eu, <strong data-print="contratante_nome"></strong>, conhecido(a) como <strong data-print="contratante_apelido"></strong>, residente à <strong data-print="contratante_endereco"></strong>, bairro <strong data-print="contratante_bairro"></strong>, na cidade de <strong data-print="contratante_cidade"></strong>, portador(a) do documento <strong data-print="doc_representante"></strong>, na qualidade de representante legal do(a) falecido(a), autorizo a Funerária Monte Sinai a realizar os serviços de somatoconservação, tanatopraxia e os demais procedimentos técnicos que se fizerem necessários.</p>
+      </div>
+      <section class="print-section legal-fields">
+        <div class="print-fields one"><div><small>FALECIDO(A)</small><b data-print="falecido_nome"></b></div></div>
+        <div class="print-fields two"><div><small>DOCUMENTO / CPF</small><b data-print="falecido_cpf"></b></div><div><small>DECLARAÇÃO DE ÓBITO Nº</small><b data-print="tanato_declaracao"></b></div></div>
+        <div class="print-fields two"><div><small>MÉDICO QUE FIRMOU</small><b data-print="tanato_medico"></b></div><div><small>DATA</small><b data-print="tanato_data"></b></div></div>
+        <div class="print-fields one"><div><small>CAUSA DO ÓBITO</small><b data-print="causa_obito"></b></div></div>
+        <div class="print-fields one"><div><small>CORPO RESGATADO POR</small><b data-print="resgatado_por"></b></div></div>
+        <div class="print-fields one tall"><div><small>PROCEDIMENTOS ADICIONAIS</small><b data-print="procedimentos"></b></div></div>
+      </section>
+      <p class="print-date-line">Chapadinha – MA, <strong data-print="tanato_data_extenso"></strong>.</p>
+      <div class="print-signatures spaced"><div><span></span><b>Representante legal</b></div><div><span></span><b>Representante da funerária</b></div></div>
+      <footer class="print-footer">Autorização emitida em duas vias de igual teor.</footer>
+    </article>
+  </section>
+
+  <template id="serviceTemplate">
+    <div class="service-row">
+      <label class="service-check"><input type="checkbox" class="service-enabled" /><span></span></label>
+      <div class="service-info"><strong class="service-name"></strong><small class="service-desc"></small></div>
+      <input class="service-qty" type="number" min="1" value="1" aria-label="Quantidade" />
+      <input class="service-price" type="number" min="0" step="0.01" value="0" aria-label="Valor" />
+      <button type="button" class="remove-service" title="Remover">×</button>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
