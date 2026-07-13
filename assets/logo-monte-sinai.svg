@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" role="img" aria-labelledby="title desc">
+  <title id="title">Grupo Monte Sinai Funeraria</title>
+  <desc id="desc">Logomarca do Grupo Monte Sinai Funeraria em dourado e azul profundo.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f1bd6b"/>
+      <stop offset=".55" stop-color="#c8893e"/>
+      <stop offset="1" stop-color="#a96f2e"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 115c42-38 65-58 86-52 22 7 42 38 67 28 20-8 38-40 62-74 7-10 17-10 25-1l96 107c-76-46-101-68-123-62-26 7-38 49-69 46-25-2-47-30-70-26-18 3-41 20-74 34Z" fill="url(#gold)" stroke-width="0"/>
+    <path d="M106 129c-31 4-61 30-62 69-1 46 35 71 78 71 32 0 59-12 74-33v-48h-72" stroke-width="13"/>
+    <path d="M216 268V133l58 121 57-121v135" stroke-width="13"/>
+    <path d="M390 136c-19-9-58-11-67 14-16 45 86 34 73 89-9 36-65 35-95 19" stroke-width="13"/>
+  </g>
+  <g fill="#153348">
+    <text x="420" y="94" font-family="Georgia, 'Times New Roman', serif" font-size="42" letter-spacing="16">GRUPO</text>
+    <text x="420" y="168" font-family="Georgia, 'Times New Roman', serif" font-size="70" letter-spacing="12">MONTE SINAI</text>
+  </g>
+  <text x="423" y="221" fill="url(#gold)" font-family="Arial, Helvetica, sans-serif" font-size="29" letter-spacing="18">FUNERARIA</text>
+</svg>

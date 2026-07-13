@@ -3,23 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#7a6747" />
+  <meta name="theme-color" content="#153348" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Monte Sinai" />
   <title>Monte Sinai | Atendimento Digital</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/pwa-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <button class="icon-btn menu-toggle" id="mobileMenuToggle" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
     <div class="brand">
-      <div class="brand-mark">✝</div>
+      <img class="brand-logo" src="assets/logo-monte-sinai.svg" alt="Grupo Monte Sinai Funerária" />
       <div>
         <strong>Monte Sinai</strong>
         <span>Serviços Funerários</span>
       </div>
     </div>
     <div class="top-actions">
-      <button class="btn ghost" id="saveDraft">Salvar rascunho</button>
-      <button class="btn primary" id="printForm">Gerar PDF / Imprimir</button>
+      <button class="btn ghost" id="historyToggle" type="button">Histórico</button>
+      <button class="btn ghost" id="createBudget" type="button">Criar orçamento</button>
+      <button class="btn ghost" id="saveDraft" type="button">Salvar rascunho</button>
+      <button class="btn primary" id="printForm" type="button">Gerar PDF / Imprimir</button>
     </div>
   </header>
 
@@ -31,15 +40,16 @@
       </div>
       <div class="progress"><span id="progressBar"></span></div>
       <nav>
-        <button class="step active" data-step="1"><b>1</b> Atendimento</button>
-        <button class="step" data-step="2"><b>2</b> Contratante</button>
-        <button class="step" data-step="3"><b>3</b> Falecido</button>
-        <button class="step" data-step="4"><b>4</b> Serviços</button>
-        <button class="step" data-step="5"><b>5</b> Pagamento</button>
-        <button class="step" data-step="6"><b>6</b> Tanatopraxia</button>
-        <button class="step" data-step="7"><b>7</b> Assinaturas</button>
+        <button class="step active" data-step="1" type="button"><b>1</b> Atendimento</button>
+        <button class="step" data-step="2" type="button"><b>2</b> Contratante</button>
+        <button class="step" data-step="3" type="button"><b>3</b> Falecido</button>
+        <button class="step" data-step="4" type="button"><b>4</b> Serviços</button>
+        <button class="step" data-step="5" type="button"><b>5</b> Pagamento</button>
+        <button class="step" data-step="6" type="button"><b>6</b> Tanatopraxia</button>
+        <button class="step" data-step="7" type="button"><b>7</b> Assinaturas</button>
       </nav>
       <div class="company-card">
+        <img class="company-logo" src="assets/logo-monte-sinai.svg" alt="Grupo Monte Sinai Funerária" />
         <strong>Monte Sinai</strong>
         <small>CNPJ 02.015.735/0001-14</small>
         <small>Chapadinha - MA</small>
@@ -59,11 +69,17 @@
             <div>
               <p class="eyebrow">Novo atendimento</p>
               <h1>Dados do atendimento</h1>
-              <p>Informações iniciais do serviço funerário.</p>
+              <p>Informações iniciais do serviço funerário ou orçamento.</p>
             </div>
-            <span class="status">Em preenchimento</span>
+            <span class="status" id="recordStatus">Em preenchimento</span>
           </div>
-          <div class="grid cols-3">
+          <div class="grid cols-4">
+            <label>Tipo de documento
+              <select name="documento_tipo" id="documentType">
+                <option value="Atendimento">Atendimento</option>
+                <option value="Orçamento">Orçamento</option>
+              </select>
+            </label>
             <label>Atendente<input name="atendente" required placeholder="Nome do atendente" /></label>
             <label>Data<input name="data" type="date" required /></label>
             <label>Hora<input name="hora" type="time" required /></label>
@@ -114,8 +130,8 @@
           <div class="panel-head"><div><p class="eyebrow">Financeiro</p><h1>Pagamento</h1><p>Defina descontos, acréscimos e forma de pagamento.</p></div></div>
           <div class="summary-card">
             <div><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
-            <div><span>Desconto</span><input id="discount" type="number" min="0" step="0.01" value="0" /></div>
-            <div><span>Acréscimo</span><input id="addition" type="number" min="0" step="0.01" value="0" /></div>
+            <div><span>Desconto</span><input id="discount" name="desconto" type="number" min="0" step="0.01" value="0" /></div>
+            <div><span>Acréscimo</span><input id="addition" name="acrescimo" type="number" min="0" step="0.01" value="0" /></div>
             <div class="total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
           </div>
           <div class="choice-grid">
@@ -157,22 +173,30 @@
     </section>
   </main>
 
+  <section class="history-panel" id="historyPanel" hidden aria-label="Histórico de atendimentos e orçamentos">
+    <div class="history-card">
+      <div class="history-head">
+        <div>
+          <p class="eyebrow">Histórico</p>
+          <h2>Atendimentos e orçamentos</h2>
+        </div>
+        <button class="icon-btn history-close" id="historyClose" type="button" aria-label="Fechar histórico">×</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </section>
+
   <section id="printDocument" class="print-document" aria-hidden="true">
     <article class="print-page service-order">
       <header class="print-letterhead">
-        <div class="print-logo" aria-label="Monte Sinai Serviços Funerários">
-          <svg viewBox="0 0 240 90" role="img" aria-hidden="true">
-            <path d="M30 45h62V24c0-17 12-24 28-24s28 7 28 24v21h62"/>
-            <path d="M102 44V25c0-10 7-15 18-15s18 5 18 15v19M111 42V25c0-5 3-8 9-8s9 3 9 8v17"/>
-            <path d="M120 22v12M114 28h12"/>
-          </svg>
-          <div><strong>MONTE SINAI</strong><span>Serviços Funerários</span></div>
-        </div>
         <div class="print-company">
-          <b>JOSÉ IVAN ARAGÃO OLIVEIRA – ME</b>
+          <b>JOSÉ IVAN ARAGÃO OLIVEIRA - ME</b>
           <span>CNPJ 02.015.735/0001-14 • Insc. Est. 12.158.235-3</span>
-          <span>Av. Francisco das Chagas Pontes, 115 – Terras Duras</span>
-          <span>Chapadinha – MA • CEP 65.500-000</span>
+          <span>Av. Francisco das Chagas Pontes, 115 - Terras Duras</span>
+          <span>Chapadinha - MA • CEP 65.500-000</span>
+        </div>
+        <div class="print-logo" aria-label="Grupo Monte Sinai Funerária">
+          <img src="assets/logo-monte-sinai.svg" alt="Grupo Monte Sinai Funerária" />
         </div>
       </header>
 
@@ -182,7 +206,7 @@
         <div><small>HORA</small><b data-print="hora"></b></div>
       </div>
 
-      <h1 class="document-title">ORDEM DE ATENDIMENTO FUNERÁRIO</h1>
+      <h1 class="document-title" id="printDocumentTitle">ORDEM DE ATENDIMENTO FUNERÁRIO</h1>
       <table class="print-services-table">
         <thead><tr><th>QNT.</th><th>TIPO</th><th>DESCRIÇÃO DOS PRODUTOS E SERVIÇOS</th><th>VALOR</th></tr></thead>
         <tbody id="printServicesBody"></tbody>
@@ -219,11 +243,8 @@
 
     <article class="print-page tanato-page" id="printTanatoPage">
       <header class="print-letterhead compact">
-        <div class="print-logo">
-          <svg viewBox="0 0 240 90" aria-hidden="true"><path d="M30 45h62V24c0-17 12-24 28-24s28 7 28 24v21h62"/><path d="M102 44V25c0-10 7-15 18-15s18 5 18 15v19M111 42V25c0-5 3-8 9-8s9 3 9 8v17"/><path d="M120 22v12M114 28h12"/></svg>
-          <div><strong>MONTE SINAI</strong><span>Serviços Funerários</span></div>
-        </div>
-        <div class="print-company"><b>JOSÉ IVAN ARAGÃO OLIVEIRA – ME</b><span>CNPJ 02.015.735/0001-14 • Chapadinha – MA</span></div>
+        <div class="print-company"><b>JOSÉ IVAN ARAGÃO OLIVEIRA - ME</b><span>CNPJ 02.015.735/0001-14 • Chapadinha - MA</span></div>
+        <div class="print-logo"><img src="assets/logo-monte-sinai.svg" alt="Grupo Monte Sinai Funerária" /></div>
       </header>
       <h1 class="document-title large">AUTORIZAÇÃO DE TANATOPRAXIA</h1>
       <div class="legal-text">
@@ -237,7 +258,7 @@
         <div class="print-fields one"><div><small>CORPO RESGATADO POR</small><b data-print="resgatado_por"></b></div></div>
         <div class="print-fields one tall"><div><small>PROCEDIMENTOS ADICIONAIS</small><b data-print="procedimentos"></b></div></div>
       </section>
-      <p class="print-date-line">Chapadinha – MA, <strong data-print="tanato_data_extenso"></strong>.</p>
+      <p class="print-date-line">Chapadinha - MA, <strong data-print="tanato_data_extenso"></strong>.</p>
       <div class="print-signatures spaced"><div><span></span><b>Representante legal</b></div><div><span></span><b>Representante da funerária</b></div></div>
       <footer class="print-footer">Autorização emitida em duas vias de igual teor.</footer>
     </article>
